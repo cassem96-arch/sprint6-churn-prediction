@@ -3,6 +3,8 @@
 **TripleTen Sprint 6 Project — Introduction to Machine Learning using Python**
 
 ## 1. Project Overview
+**Goal:** predict which e-commerce customers are likely to churn so the retention team can step in early, using Recall as the primary metric.
+
 An e-commerce company wants to identify customers who are likely to churn so the retention team can intervene proactively. In this project, we explore customer behavior and satisfaction data, preprocess missing values and categorical features, train and compare **Logistic Regression** and **Decision Tree** classification models, evaluate generalization and classification metrics, and translate the findings into actionable business recommendations.
 
 ---
@@ -49,6 +51,24 @@ All steps follow the project template and are executed in [`churn_prediction.ipy
 - **Complaints Strongly Signal Churn:** Customers who filed a complaint (`Complain = 1`) churned at **70.36%** (`n = 722`), nearly double the **37.48%** churn rate among non-complainers (`n = 1,174`).
 - **Marital Status & Gender Differences:** `Single` customers churned at **64.09%** (`n = 749`), compared with **45.26%** for `Divorced` (`n = 274`) and **39.40%** for `Married` (`n = 873`). Male customers churned at **52.36%** vs. **46.40%** for Female customers.
 - **Satisfaction Score:** Self-reported `SatisfactionScore` increased slightly with churn (**39.30%** at score 1 up to **61.97%** at score 5), showing that survey ratings alone cannot rule out churn risk.
+
+---
+
+### Charts
+
+**Churn drivers from the notebook** (churn rate by complaint and marital status; tenure by churn status). Exported unchanged from the executed notebook.
+
+![Notebook churn drivers](images/notebook_chart.png)
+
+**Churn rate by tenure**: 84.03% for `Tenure <= 1` month (n = 739) vs. 23.84% for `Tenure > 1` month (n = 1,032), computed from `ecommerce_churn.csv`
+
+![Churn by tenure](images/churn_by_tenure.png)
+
+**Test-set metrics for both models** (values from the executed notebook)
+
+![Model comparison](images/model_comparison.png)
+
+Rebuild the last two charts with `python images/make_charts.py` (requires `pandas` and `matplotlib`).
 
 ---
 
